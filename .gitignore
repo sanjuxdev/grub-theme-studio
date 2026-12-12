@@ -1,0 +1,6 @@
+*.bak.matrix-morpheus-*
+*.bak.*
+__pycache__/
+*.py[cod]
+.github/modernize/
+.vscode/
