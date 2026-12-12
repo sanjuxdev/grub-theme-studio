@@ -10,6 +10,22 @@ A customizable GRUB 2 theme studio and automated asset-building toolkit for mult
 
 Both themes only style existing GRUB menu entries—they do not discover operating systems or create boot entries.
 
+## Quick Install (One-Line Command on Ubuntu)
+
+Install **`Matrix-Morpheus-DualBoot`** in one line (keeps `~/grub-theme-studio` so `uninstall.sh` stays available for rollback):
+
+```sh
+git clone --depth 1 https://github.com/sanjuxdev/grub-theme-studio.git ~/grub-theme-studio && cd ~/grub-theme-studio && sudo ./install.sh --theme Matrix-Morpheus-DualBoot
+```
+
+Or install from `/tmp` and clean up automatically:
+
+```sh
+git clone --depth 1 https://github.com/sanjuxdev/grub-theme-studio.git /tmp/grub-theme-studio && sudo /tmp/grub-theme-studio/install.sh --theme Matrix-Morpheus-DualBoot && rm -rf /tmp/grub-theme-studio
+```
+
+*(To install the static text-menu theme instead, replace `Matrix-Morpheus-DualBoot` with `Matrix-Morpheus-Static`.)*
+
 ## Keyboard Navigation, Pill Selection (`A` / `D`) & Bootloader Settings
 
 - **Choose the Pill (`A` / `D` keys or `Up` / `Down` + `Enter`)**:
