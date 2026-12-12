@@ -2,24 +2,26 @@
 
 A customizable GRUB 2 theme studio and automated asset-building toolkit for multi-OS systems (starting with **Ubuntu** and **Windows** dual-boot), supporting static wallpapers, GIFs, video frame sampling, and selection-switching full-screen themes:
 
-- **`Matrix-Morpheus-DualBoot`** *(default)*: Full-screen 1920x1080 selection-switching theme where both hands stay at the **exact same vertical level** across all states:
+- **`Matrix-Morpheus-DualBoot`** _(default)_: Full-screen 1920x1080 selection-switching theme where both hands stay at the **exact same vertical level** across all states:
   - **Ubuntu (`--class ubuntu`)**: Red Pill (left hand) + Ubuntu logo glow brightly; Blue Pill + Windows logo dim.
   - **Windows (`--class windows`)**: Blue Pill (right hand) + Windows logo glow brightly; Red Pill + Ubuntu logo dim.
-  - **Extra entries** (e.g., *Advanced options for Ubuntu*, *UEFI Firmware Settings*): Displays the neutral Morpheus fallback (`fallback.png`, both pills dimmed) with readable entry title text so they remain accessible when arrowing through the menu.
+  - **Extra entries** (e.g., _Advanced options for Ubuntu_, _UEFI Firmware Settings_): Displays the neutral Morpheus fallback (`fallback.png`, both pills dimmed) with readable entry title text so they remain accessible when arrowing through the menu.
 - **`Matrix-Morpheus-Static`**: Standard text-menu GRUB theme with a static 1920×1080 background and optional small class icons.
 
 Both themes only style existing GRUB menu entries—they do not discover operating systems or create boot entries.
 
-## Keyboard Navigation & Extra Entries
+## Keyboard Navigation, Pill Selection (`A` / `D`) & Bootloader Settings
 
-Native GRUB 2 key bindings remain active in both themes:
-- **`Up` / `Down`**: Move between boot entries (including Ubuntu, Windows, *Advanced options for Ubuntu*, and *UEFI Firmware Settings*).
-- **`Enter`**: Boot the highlighted entry or open a submenu.
-- **`e`**: Open GRUB's built-in entry editor.
-- **`c`**: Open the GRUB command-line console.
-- **`Esc`**: Exit a submenu or editor back to the main menu.
+- **Choose the Pill (`A` / `D` keys or `Up` / `Down` + `Enter`)**:
+  - **Out of the box**: GRUB 2 uses **`Up` / `Down`** arrows to highlight an OS and **`Enter`** to boot.
+  - **Optional `A` / `D` single-key hotkeys**: Press **`A`** for the **Red Pill (Left Hand — Ubuntu)** or **`D`** for the **Blue Pill (Right Hand — Windows)** by adding `--hotkey=a` (on your Ubuntu entry) and `--hotkey=d` (on your Windows entry) in `/etc/grub.d/` (then run `sudo update-grub`).
+- **See All Bootloader Settings & Extra Entries**:
+  - Press **`Down`** (past Ubuntu and Windows) to reveal all additional entries (_Advanced options for Ubuntu_, _UEFI Firmware Settings_) over `fallback.png`.
+  - Press **`e`** to inspect or edit the selected entry's boot parameters.
+  - Press **`c`** to open the full GRUB command-line console.
+  - Press **`Esc`** to exit a submenu or editor back to the main menu.
 
-For Ubuntu and Windows entries, `Matrix-Morpheus-DualBoot` displays only the full-screen Morpheus artwork (`icons/ubuntu.png` and `icons/windows.png`). Any entry without a matching full-screen icon falls back to `fallback.png` with readable text.
+For Ubuntu and Windows entries, `Matrix-Morpheus-DualBoot` displays only the full-screen Morpheus artwork (`icons/ubuntu.png` and `icons/windows.png`) with no countdown or key-hint text at the bottom. Any entry without a matching full-screen icon falls back to `fallback.png` with readable text.
 
 ## Compatibility
 
@@ -110,6 +112,19 @@ sudo ./uninstall.sh --theme Matrix-Morpheus-DualBoot --theme-dir /boot/grub/them
 ```
 
 Then regenerate GRUB configuration using your distribution's documented command (e.g., `sudo update-grub` or `sudo grub-mkconfig -o /boot/grub/grub.cfg`).
+
+## Narrated Installation Walkthrough
+
+On Windows, generate a narration WAV with the built-in speech synthesizer, then mux it into the walkthrough WebM with FFmpeg:
+
+```powershell
+.\tools\generate_walkthrough_narration.ps1
+python .\tools\generate_walkthrough_video.py `
+  --narration .\matrix-morpheus-dualboot-narration.wav `
+  --output .\matrix-morpheus-dualboot-walkthrough-narrated.webm
+```
+
+The default voice is `Microsoft Zira Desktop`; use `-VoiceName "Microsoft David Desktop"` to select the other built-in voice. The generator encodes narration as Opus and aligns its duration to the video. For other platforms, provide any narration WAV with `--narration`. Pillow and FFmpeg are required to render the WebM.
 
 ## Contributing
 

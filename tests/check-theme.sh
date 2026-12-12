@@ -26,7 +26,6 @@ grep -Fq '+ boot_menu {' "$DUALBOOT_THEME/theme.txt"
 grep -Fq 'icon_width = 1920' "$DUALBOOT_THEME/theme.txt"
 grep -Fq 'icon_height = 1080' "$DUALBOOT_THEME/theme.txt"
 grep -Fq 'item_height = 1080' "$DUALBOOT_THEME/theme.txt"
-grep -Fq 'id = "__timeout__"' "$DUALBOOT_THEME/theme.txt"
 
 # 3. Validate DualBoot PNG dimensions, mode, and level-hand alignment
 PYTHON_BIN="$(command -v python3 || command -v python)"

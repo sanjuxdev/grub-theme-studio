@@ -964,14 +964,14 @@ def _is_large_synthetic_pill(rgb: Image.Image, center: tuple[int, int], color: s
     total = 0
     for angle_idx in range(16):
         ang = (2.0 * math.pi * angle_idx) / 16.0
-        for rad in (36, 44):
+        for rad in (28, 34):
             sx = int(round(cx + rad * math.cos(ang)))
             sy = int(round(cy + rad * math.sin(ang)))
             if 0 <= sx < rgb.width and 0 <= sy < rgb.height:
                 total += 1
                 r, g, b = px[sx, sy][:3]
                 excess = (r - max(g, b)) if color == "red" else (b - r)
-                if excess > 55:
+                if excess > 120:
                     hits += 1
     return total > 0 and (hits / total) >= 0.55
 
@@ -1313,7 +1313,12 @@ def _compose_aligned_dualboot(
     windows_logo = draw_windows_logo(max(92, int(0.155 * h)))
 
     def build_state(ubuntu_active: bool, windows_active: bool, base: Image.Image) -> Image.Image:
-        scene = base.copy()
+        scene = _recolor_synthetic_pill_decoy(
+            base, aligned_left_pill, "red", logo_rgba=ubuntu_logo, active=ubuntu_active
+        )
+        scene = _recolor_synthetic_pill_decoy(
+            scene, aligned_right_pill, "blue", logo_rgba=windows_logo, active=windows_active
+        )
         if ubuntu_active:
             scene = _enhance_active_pill(scene, aligned_left_pill, "red", radius=48)
             scene = _add_active_pill_glow(scene, aligned_left_pill, "red")
@@ -1325,33 +1330,7 @@ def _compose_aligned_dualboot(
         else:
             scene = _dim_pill_region(scene, aligned_right_pill, radius=115, factor=0.26)
 
-        scene = _recolor_synthetic_pill_decoy(
-            scene, aligned_left_pill, "red", logo_rgba=ubuntu_logo, active=ubuntu_active
-        )
-        scene = _recolor_synthetic_pill_decoy(
-            scene, aligned_right_pill, "blue", logo_rgba=windows_logo, active=windows_active
-        )
-
         rgba = scene.convert("RGBA")
-        _stamp_pill_emblem(
-            rgba,
-            aligned_left_pill,
-            ubuntu_logo,
-            (255, 235, 235),
-            ubuntu_active,
-            pill_fill=(210, 22, 18),
-            rotate_deg=24.0,
-            emblem_px=34,
-        )
-        _stamp_pill_emblem(
-            rgba,
-            aligned_right_pill,
-            windows_logo,
-            (235, 250, 255),
-            windows_active,
-            pill_fill=(0, 130, 220),
-            emblem_px=48,
-        )
         u_layer = _make_logo_layer(
             ubuntu_logo,
             (245, 26, 20) if ubuntu_active else (48, 8, 8),
